@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiêm tinh online</title>
+<meta name="claude:search" content="Phòng bói bài tarot trực tuyến với nhân vật nữ chiêm tinh sống động: cô ấy chớp mắt, liếc theo con trỏ, nghiêng đầu tựa tay, nói tiếng Việt có khẩu hình, và tráo bài bằng phép thuật. Người xem nhập câu hỏi, chọn ba lá bài trong quạt bài rồi nghe đọc quá khứ, hiện tại, tương lai. Không gian đêm tím với nến, quả cầu pha lê, vòng hoàng đạo và chú mèo trắng đang ngủ.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap&subset=vietnamese">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <section class="stage" id="stage" aria-label="Nhân vật chiêm tinh Lam Nguyệt">
+    <canvas id="gl"></canvas>
+    <canvas id="rigView" hidden></canvas>
+    <div id="slots" class="slots" aria-hidden="true"></div>
+    <header class="brand">
+      <h1>Chiêm tinh online</h1>
+      <p>Lam Nguyệt đọc bài tarot cho bạn</p>
+    </header>
+    <p id="hint" class="hint" hidden></p>
+    <p id="caption" class="caption" aria-live="polite">Chào bạn, mình là Lam Nguyệt. Bấm “Nghe chào” để mình nói, hoặc viết câu hỏi rồi bấm “Tráo bài”.</p>
+    <div id="loading" class="loading" role="status">Đang thắp nến…</div>
+
+    <aside id="reading" class="panel reading" hidden aria-label="Kết quả trải bài">
+      <h2>Trải bài ba lá</h2>
+      <p id="readingQ" class="muted"></p>
+      <ol id="readingList"></ol>
+      <p id="readingOutro"></p>
+      <div class="row">
+        <button type="button" id="replay">Nghe lại</button>
+        <button type="button" id="closeReading">Đóng</button>
+      </div>
+      <p class="note">Bài tarot ở đây để giải trí và gợi mở suy nghĩ, không thay cho lời khuyên chuyên môn. Chạm vào một lá bài để mở lại bảng này.</p>
+    </aside>
+
+    <aside id="rig" class="panel rig" hidden aria-label="Bảng điều khiển khớp">
+      <h2>Điều khiển khớp</h2>
+      <label class="check"><input type="checkbox" id="manual"> Tự kéo khớp (tắt chuyển động tự động)</label>
+      <div id="sliders"></div>
+      <label class="check"><input type="checkbox" id="showRig"> Hiện khung xương trên ảnh</label>
+      <h3>Giọng nói</h3>
+      <p id="voiceInfo" class="muted"></p>
+      <label for="voiceSel">Giọng tiếng Việt</label>
+      <select id="voiceSel"></select>
+      <label for="sayText">Thử một câu</label>
+      <div class="row">
+        <input id="sayText" value="Hôm nay mặt trăng tròn, mọi điều ước đều được lắng nghe." maxlength="300">
+        <button type="button" id="sayBtn">Nói</button>
+      </div>
+      <label for="audioFile">Khớp miệng theo tệp âm thanh (giọng AI, ghi âm…)</label>
+      <input type="file" id="audioFile" accept="audio/*">
+    </aside>
+  </section>
+
+  <form id="ask" class="bar">
+    <label class="sr" for="question">Câu hỏi của bạn</label>
+    <input id="question" name="question" maxlength="160" autocomplete="off" placeholder="Bạn muốn hỏi điều gì?">
+    <button id="draw" class="primary" type="submit">Tráo bài</button>
+    <button id="greet" type="button">Nghe chào</button>
+    <button id="mute" type="button" aria-pressed="false">Tắt tiếng</button>
+    <button id="rigBtn" type="button" aria-expanded="false" aria-controls="rig">Khớp</button>
+  </form>
+</main>
+<script type="module" src="src/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
